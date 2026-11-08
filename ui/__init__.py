@@ -13,8 +13,17 @@ def setup_ui(service: MaintenanceService) -> None:
 
 	@ui.page("/")
 	def home() -> None:
+		dark_mode = ui.dark_mode(False)
+
+		def toggle_theme() -> None:
+			dark_mode.toggle()
+			theme_toggle_button.text = "Light Mode" if dark_mode.value else "Dark Mode"
+			theme_toggle_button.update()
+
 		with ui.header(elevated=True).classes("items-center justify-between"):
 			ui.label("HomeOps").classes("text-h6")
+			theme_toggle_button = ui.button("", on_click=toggle_theme).props("flat color=white")
+			theme_toggle_button.text = "Dark Mode"
 
 		with ui.column().classes("w-full p-4 gap-4"):
 			with ui.tabs().props("inline-label").classes("w-full") as tabs:
@@ -22,7 +31,9 @@ def setup_ui(service: MaintenanceService) -> None:
 				tasks_tab = ui.tab("Maintenance Tasks")
 				history_tab = ui.tab("History")
 
-			with ui.tab_panels(tabs, value=dashboard_tab).classes("w-full"):
+			with ui.tab_panels(tabs, value=dashboard_tab).props(
+				"animated transition-prev=slide-right transition-next=slide-left"
+			).classes("w-full"):
 				with ui.tab_panel(dashboard_tab):
 					dashboard_view = DashboardView(service)
 
@@ -39,4 +50,3 @@ def setup_ui(service: MaintenanceService) -> None:
 
 
 __all__ = ["setup_ui"]
-

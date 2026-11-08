@@ -7,8 +7,9 @@ This first version supports:
 - Creating recurring maintenance tasks
 - Updating and deactivating tasks
 - Marking tasks complete and recording history
-- Automatically calculating `next_due` using `completed_date + frequency_days`
+- Automatically calculating `next_due` using `completed_date + frequency_days`, clamped to today when needed
 - Viewing overdue tasks, due-soon tasks, and recent completions on a dashboard
+- Toggling between light and dark mode from the app header
 
 ## Tech Stack
 

@@ -16,8 +16,9 @@ class MaintenanceService:
         self.database_manager = database_manager
 
     def calculate_next_due_date(self, completed_date: date, frequency_days: int) -> date:
-        """Calculate the next due date from completion date and frequency."""
-        return completed_date + timedelta(days=frequency_days)
+        """Calculate next due date and keep it on or after today."""
+        next_due = completed_date + timedelta(days=frequency_days)
+        return max(next_due, date.today())
 
     def _normalize_task_values(
         self,
