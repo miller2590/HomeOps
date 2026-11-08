@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from database.database_manager import DatabaseManager
+from services.database_manager_service import DatabaseManager
 from models.maintenance_task import MaintenanceTask
 from services.validation_service import ValidationError, ValidationService
 
@@ -237,4 +237,3 @@ class MaintenanceService:
         if task.next_due <= comparison_day + timedelta(days=self.DUE_SOON_DAYS):
             return "Due Soon"
         return "Current"
-

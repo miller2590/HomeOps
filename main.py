@@ -2,7 +2,7 @@
 
 from nicegui import ui as nicegui_ui
 
-from database.database_manager import DatabaseManager
+from services.database_manager_service import DatabaseManager
 from services.maintenance_service import MaintenanceService
 from ui import setup_ui
 

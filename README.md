@@ -27,23 +27,21 @@ HomeOps/
 │   └── images/
 ├── data/
 │   └── homeops.db
-├── database/
-│   ├── __init__.py
-│   └── database_manager.py
 ├── models/
 │   ├── __init__.py
 │   ├── maintenance_task.py
 │   └── maintenance_history.py
 ├── services/
 │   ├── __init__.py
+│   ├── database_manager_service.py
 │   ├── maintenance_service.py
 │   └── validation_service.py
 └── ui/
-	├── __init__.py
-	├── dashboard.py
-	├── tasks_view.py
-	├── task_form.py
-	└── history_view.py
+    ├── __init__.py
+    ├── dashboard.py
+    ├── tasks_view.py
+    ├── task_form.py
+    └── history_view.py
 ```
 
 ## Run Locally (Windows PowerShell)
@@ -56,6 +54,14 @@ python main.py
 ```
 
 When the app starts, SQLite is initialized automatically at `data/homeops.db`.
+
+## Run Tests
+
+```powershell
+python -m pytest -q
+```
+
+The test suite includes service unit tests and NiceGUI user-simulation UI tests.
 
 ## Scope Notes
 

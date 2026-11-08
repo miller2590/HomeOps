@@ -312,4 +312,3 @@ class DatabaseManager:
                 return row is not None
         except sqlite3.Error as exc:
             raise RuntimeError("Failed to check maintenance task.") from exc
-
