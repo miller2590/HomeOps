@@ -2,6 +2,8 @@
 
 HomeOps is a small single-user home maintenance tracker built with Python, NiceGUI, and SQLite.
 
+For complete project documentation, see `PROJECT_DOCUMENTATION.md`.
+
 This first version supports:
 
 - Creating recurring maintenance tasks
