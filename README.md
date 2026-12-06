@@ -22,7 +22,7 @@ This first version supports:
 ```text
 HomeOps/
 ├── main.py
-├── req.txt
+├── requirements.txt
 ├── assets/
 │   └── images/
 ├── data/
@@ -44,13 +44,28 @@ HomeOps/
     └── history_view.py
 ```
 
-## Run Locally (Windows PowerShell)
+## Run Locally
+
+### Windows (PowerShell)
 
 ```powershell
+git clone https://github.com/miller2590/HomeOps.git
+cd HomeOps
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r req.txt
+pip install -r requirements.txt
 python main.py
+```
+
+### macOS (Terminal)
+
+```bash
+git clone https://github.com/miller2590/HomeOps.git
+cd HomeOps
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 main.py
 ```
 
 When the app starts, SQLite is initialized automatically at `data/homeops.db`.
